@@ -1,0 +1,31 @@
+{
+  "name": "kurkverhaal",
+  "version": "1.0.0",
+  "description": "Kurkverhaal webshop en admin (Next.js, PostgreSQL, Mollie)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js",
+    "cron:anniversary": "node scripts/anniversary.js"
+  },
+  "dependencies": {
+    "@mollie/api-client": "^4.7.0",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.3.1",
+    "next": "^15.5.29",
+    "nodemailer": "^10.6.6",
+    "otplib": "^13.6.0",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

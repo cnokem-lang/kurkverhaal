@@ -1,0 +1,28 @@
+.adm { display: flex; min-height: 100vh; background: #F6F2EA; color: #2A241F; font-family: var(--body); }
+.adm-side { width: 240px; flex: none; background: var(--green-deep); color: #E4D8C6; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100vh; }
+.adm-side a { color: #E4D8C6; text-decoration: none; padding: 10px 12px; border-radius: 10px; font-size: 15px; }
+.adm-side a:hover, .adm-side a[aria-current="page"] { background: rgba(187,215,236,.16); color: #fff; }
+.adm-main { flex: 1; min-width: 0; padding: 32px 40px 64px; }
+.adm h1 { font-size: 32px; margin-bottom: 20px; }
+.adm h2 { font-size: 20px; margin: 0 0 12px; }
+.panel { background: #fff; border-radius: 16px; padding: 22px; margin-bottom: 20px; box-shadow: 0 1px 0 #E8DDCB; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th { text-align: left; font-weight: 600; color: #6B5E52; padding: 10px 8px; border-bottom: 1px solid #EADFCC; white-space: nowrap; }
+.tbl td { padding: 10px 8px; border-bottom: 1px solid #F1E9DC; vertical-align: top; }
+.tbl-wrap { overflow-x: auto; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #F2E8DA; color: var(--green); white-space: nowrap; }
+.badge.paid { background: var(--blue); color: var(--green-deep); }
+.badge.in_production { background: #F3D9A9; color: #5A3A24; }
+.badge.shipped, .badge.completed { background: #CFE6D3; color: #1F3A2C; }
+.badge.cancelled, .badge.refunded { background: #EED; color: #7A2E3A; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.stat { background: #fff; border-radius: 16px; padding: 20px; }
+.stat b { display: block; font-family: var(--display); font-stretch: 115%; font-size: 30px; color: var(--green); margin-top: 6px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.row > .field { flex: 1 1 180px; }
+.btn-sm { min-height: 38px; padding: 8px 16px; font-size: 14px; }
+.btn-danger { background: #7A2E3A; color: #fff; }
+.notice { background: #EAF3FA; border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-bottom: 16px; }
+.adm-login { min-height: 100vh; display: grid; place-items: center; background: var(--green-deep); padding: 24px; }
+.adm-login form { background: var(--paper); border-radius: 24px; padding: 36px; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 820px) { .adm { flex-direction: column; } .adm-side { width: auto; height: auto; position: static; flex-direction: row; flex-wrap: wrap; } .adm-main { padding: 20px; } }
