@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useCart, euro } from '@/lib/cart-client';
+import { SecureCheckout } from '@/components/PaymentIcons';
 
 export default function CartView({ secondBoxPercent }) {
   const { items, ready, setItems } = useCart();
@@ -71,7 +72,7 @@ export default function CartView({ secondBoxPercent }) {
         </div>
         <p className="small muted">Inclusief 21% btw. Kortingscode vul je in bij afrekenen.</p>
         <Link href="/afrekenen" className="btn btn-primary btn-block" style={{ fontSize: 17 }}>Veilig afrekenen</Link>
-        <p className="small" style={{ textAlign: 'center' }}>iDEAL · Bancontact · Kaart · Apple Pay · Google Pay · Klarna</p>
+        <SecureCheckout />
       </aside>
     </div>
   );

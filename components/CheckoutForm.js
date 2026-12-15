@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useCart, euro } from '@/lib/cart-client';
+import { SecureCheckout } from '@/components/PaymentIcons';
 
 export default function CheckoutForm({ countries }) {
   const { items, ready } = useCart();
@@ -71,7 +72,7 @@ export default function CheckoutForm({ countries }) {
       setBusy(false);
       return setError(data.error || 'Er ging iets mis. Probeer het opnieuw.');
     }
-    window.location.href = data.checkoutUrl; // Mollie: iDEAL, Bancontact, kaart, Apple Pay, Google Pay, Klarna
+    window.location.href = data.checkoutUrl; // Mollie: iDEAL, cards, Apple Pay, Google Pay, Klarna
   }
 
   if (!ready) return <div className="wrap section" />;
@@ -117,7 +118,7 @@ export default function CheckoutForm({ countries }) {
         <button className="btn btn-primary btn-block" disabled={busy} style={{ fontSize: 18, minHeight: 56 }}>
           {busy ? 'Even geduld…' : `Betalen${totals ? ` · ${euro(totals.total)}` : ''}`}
         </button>
-        <p className="small muted" style={{ textAlign: 'center' }}>Je betaalt veilig via Mollie met iDEAL, Bancontact, kaart, Apple Pay, Google Pay of Klarna.</p>
+        <SecureCheckout />
       </div>
 
       <aside className="card" style={{ flex: '1 1 300px', minWidth: 0, padding: 'clamp(20px, 5vw, 26px)', display: 'flex', flexDirection: 'column', gap: 14 }}>

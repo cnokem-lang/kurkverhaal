@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { addToCart, euro } from '@/lib/cart-client';
+import { SecureCheckout } from '@/components/PaymentIcons';
 
 const FONTS = [
   { id: 'modern', label: 'Modern', css: 'var(--body)' },
@@ -9,7 +10,6 @@ const FONTS = [
   { id: 'speels', label: 'Speels', css: '"Trebuchet MS", sans-serif' },
 ];
 
-const PAY = ['iDEAL', 'Klarna', 'Bancontact', 'Visa', 'Mastercard', 'Apple Pay'];
 
 export default function Configurator({ product, initialSize, giftWrapCents, tabs = [] }) {
   const router = useRouter();
@@ -162,7 +162,7 @@ export default function Configurator({ product, initialSize, giftWrapCents, tabs
           <li>Gratis verzending in Nederland</li>
           <li>Beschadigd aangekomen? Wij vervangen hem</li>
         </ul>
-        <div className="pay-row" aria-label="Betaalmethoden">{PAY.map((p) => <span key={p} className="pay">{p}</span>)}</div>
+        <SecureCheckout />
 
         <div className="pdp-tabs">
           {tabs.map((t, i) => (

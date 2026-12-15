@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { tagSlug } from '@/lib/site';
+import { PaymentIcons } from '@/components/PaymentIcons';
 
-const PAY = ['iDEAL', 'Klarna', 'Bancontact', 'Visa', 'Mastercard', 'Apple Pay', 'Google Pay'];
 
 export default function Footer({ content }) {
   const s = content.social || {};
@@ -37,7 +37,7 @@ export default function Footer({ content }) {
       <div className="wrap footer-legal">
         <p>© {new Date().getFullYear()} Kurkverhaal · {f.legal}</p>
         <p className="footer-country">Nederland · EUR €</p>
-        <div className="pay-row" aria-label="Betaalmethoden">{PAY.map((p) => <span key={p} className="pay pay-dark">{p}</span>)}</div>
+        <PaymentIcons className="payicons--footer" />
         {f.partner ? <p style={{ flexBasis: '100%', fontSize: 11, color: '#8FA396' }}>{f.partner}</p> : null}
       </div>
     </footer>
