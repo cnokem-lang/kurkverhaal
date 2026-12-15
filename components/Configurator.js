@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import { addToCart, euro } from '@/lib/cart-client';
 
 const FONTS = [
-  { id: 'modern', label: 'Modern', css: 'var(--display)' },
-  { id: 'klassiek', label: 'Klassiek', css: 'Georgia, serif' },
+  { id: 'modern', label: 'Modern', css: 'var(--body)' },
+  { id: 'klassiek', label: 'Klassiek', css: 'var(--display)' },
   { id: 'speels', label: 'Speels', css: '"Trebuchet MS", sans-serif' },
 ];
 
@@ -76,15 +76,13 @@ export default function Configurator({ product, initialSize, giftWrapCents, tabs
         <div className="pdp-main">
           {current === 'preview' ? (
             <div className="pdp-preview" aria-label="Live voorbeeld van je kurkenbox">
-              <div className="box" style={{ width: isLarge ? '74%' : '56%' }}>
-                <div className="box-plate">
-                  {logo ? <img src={logo} alt="Jouw logo" /> : null}
-                  <p style={{ fontFamily: fontCss, fontStretch: font === 'modern' ? '115%' : undefined, fontWeight: 800, fontSize: 'clamp(18px, 3vw, 26px)', color: 'var(--green)', overflowWrap: 'anywhere' }}>{text || preset.text || 'Jullie namen'}</p>
-                  <p style={{ fontSize: 12, letterSpacing: '.14em', color: 'var(--tan-dark)', fontWeight: 700 }}>{date || preset.date || '14 · 06 · 2025'}</p>
-                </div>
-                <div className="box-inner" />
+              <img src="/photos/box-leeg.jpg" alt="" className="pdp-preview-bg" />
+              <div className="pdp-print" style={{ fontFamily: fontCss }}>
+                {logo ? <img src={logo} alt="Jouw logo" /> : null}
+                <p className="pdp-print-main" style={{ fontWeight: font === 'klassiek' ? 500 : 700 }}>{text || preset.text || 'Jullie namen'}</p>
+                <p className="pdp-print-sub">{date || preset.date || '14 · 06 · 2025'}</p>
               </div>
-              <span className="pdp-live">Live voorbeeld · {variant?.name}</span>
+              <span className="pdp-live">Live voorbeeld, {variant?.name?.toLowerCase()} formaat</span>
             </div>
           ) : current ? (
             <img src={current} alt={`${product.name}, foto ${slide}`} />
@@ -102,7 +100,7 @@ export default function Configurator({ product, initialSize, giftWrapCents, tabs
       </div>
 
       <div className="pdp-info">
-        <p className="pdp-vendor">Kurkverhaal</p>
+        <p className="pdp-vendor">Met de hand gemaakt in Brabant</p>
         <h1 className="h1-product pdp-title">{product.name}</h1>
         <p className="pdp-price">{euro(price)}</p>
         <p className="small muted" style={{ marginTop: -10 }}>Inclusief btw en gratis verzending</p>

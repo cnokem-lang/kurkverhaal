@@ -47,7 +47,7 @@ export default async function ProductPage({ params, searchParams }) {
       {related.length ? (
         <section className="wrap section" style={{ paddingTop: 24 }}>
           <div className="sec-head"><h2 className="h2" style={{ fontSize: 'clamp(26px, 3vw, 34px)' }}>Misschien ook iets</h2><Link href="/kurkenboxen" className="sec-link">Bekijk alles</Link></div>
-          <div className="pgrid">{related.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+          <div className="pgrid" role="list">{related.map((p) => <ProductCard key={p.id} product={p} />)}</div>
         </section>
       ) : null}
     </>

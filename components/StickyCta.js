@@ -8,7 +8,7 @@ export default function StickyCta({ fromPrice }) {
   const [hidden, setHidden] = useState(true);
   useEffect(() => {
     const update = () => {
-      const hero = document.querySelector('.hero');
+      const hero = document.querySelector('.hero2');
       const heroEnd = hero ? hero.getBoundingClientRect().bottom : 0;
       const nearBottom = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 500;
       setHidden(heroEnd > window.innerHeight * 0.3 || nearBottom);
@@ -25,7 +25,7 @@ export default function StickyCta({ fromPrice }) {
     <div className="sticky-cta" data-hidden={hidden ? 'true' : 'false'} aria-hidden={hidden}>
       <Link href="/kurkenbox/kurkenbox" className="btn btn-primary btn-block" tabIndex={hidden ? -1 : 0}
         style={{ boxShadow: '0 10px 30px rgba(20,39,29,.3)' }}>
-        Ontwerp jouw box · vanaf {fromPrice}
+        Ontwerp jouw box, vanaf {fromPrice}
       </Link>
     </div>
   );

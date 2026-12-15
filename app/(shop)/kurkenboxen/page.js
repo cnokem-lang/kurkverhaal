@@ -58,7 +58,7 @@ export default async function Collection({ searchParams }) {
         </div>
       </div>
 
-      <div className="pgrid">
+      <div className="pgrid" role="list">
         {items.map((p, i) => <ProductCard key={p.id} product={p} eager={i < 4} />)}
       </div>
       {!items.length ? <p className="muted" style={{ marginTop: 24 }}>Nog geen kurkenboxen voor deze gelegenheid. <Link href="/kurkenboxen">Bekijk alles</Link></p> : null}

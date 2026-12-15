@@ -11,6 +11,8 @@
     "cron:anniversary": "node scripts/anniversary.js"
   },
   "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
     "@mollie/api-client": "^4.7.0",
     "bcryptjs": "^3.0.3",
     "jose": "^6.3.1",

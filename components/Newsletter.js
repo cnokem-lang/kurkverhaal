@@ -16,23 +16,22 @@ export default function Newsletter({ title, text }) {
   }
 
   return (
-    <section className="wrap" style={{ paddingBottom: 96 }} id="nieuwsbrief">
-      <div style={{ background: 'var(--brown)', color: 'var(--cream)', borderRadius: 28, padding: 'clamp(28px, 6vw, 52px) clamp(22px, 5vw, 44px)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 36 }}>
-        <div style={{ flex: '1 1 300px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <h2 className="h2" style={{ color: 'var(--cream)' }}>{state.status === 'done' ? 'Plop! Proost!' : title}</h2>
-          <p className="lead" style={{ color: '#E4D8C6' }}>
+    <section className="nl" id="nieuwsbrief">
+      <div className="wrap nl-in">
+        <div className="nl-copy">
+          <h2 className="h2">{state.status === 'done' ? 'Plop! Proost!' : title}</h2>
+          <p>
             {state.status === 'done'
               ? state.code ? `Je code is ${state.code}. We hebben hem ook naar je gemaild.` : 'Bedankt! Je hoort als eerste van ons.'
               : text}
           </p>
         </div>
         {state.status !== 'done' ? (
-          <form onSubmit={submit} style={{ flex: '1 1 300px', minWidth: 0, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          <form onSubmit={submit} className="nl-form">
             <label htmlFor="nl-email" className="sr-only">Je e-mailadres</label>
-            <input id="nl-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Je e-mailadres"
-              className="input" style={{ flex: '1 1 220px', borderRadius: 999, border: 0, background: 'var(--cream)', minHeight: 50 }} />
-            <button className="btn btn-accent" disabled={state.status === 'busy'}>Stuur mijn code</button>
-            {state.error ? <p className="error" style={{ color: '#FFD3D3', flexBasis: '100%' }}>{state.error}</p> : null}
+            <input id="nl-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Je e-mailadres" className="nl-input" />
+            <button className="btn btn-light" disabled={state.status === 'busy'}><span>Stuur mijn code</span></button>
+            {state.error ? <p className="error nl-error">{state.error}</p> : null}
           </form>
         ) : null}
       </div>
