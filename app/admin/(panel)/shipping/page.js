@@ -38,6 +38,21 @@ export default async function Shipping() {
           </div>
         </div>
         <div className="panel">
+          <h2>Pop-ups in de winkel</h2>
+          <p className="small muted">Een bezoeker ziet hooguit één pop-up per bezoek. Wie er een wegklikt, ziet hem een week niet. Nooit in de winkelmand of bij afrekenen.</p>
+          <label className="check" style={{ marginTop: 12 }}><input type="checkbox" name="pw_enabled" defaultChecked={s.popups?.welcome?.enabled} />Welkomstcode als iemand ver genoeg scrolt (homepage en info-pagina’s)</label>
+          <div className="row">
+            <div className="field" style={{ flex: '0 0 160px' }}><label htmlFor="pws">Na % van de pagina</label><input id="pws" name="pw_scroll" type="number" min="10" max="90" className="input" defaultValue={s.popups?.welcome?.scroll} /></div>
+            <div className="field"><label htmlFor="pwt">Titel</label><input id="pwt" name="pw_title" className="input" maxLength={90} defaultValue={s.popups?.welcome?.title} /></div>
+          </div>
+          <div className="field"><label htmlFor="pwx">Tekst</label><input id="pwx" name="pw_text" className="input" maxLength={240} defaultValue={s.popups?.welcome?.text} /></div>
+          <p className="small muted">De code zelf komt uit Kortingscodes: de actieve code met het doel “welkom”. Staat er geen aan, dan schrijft de bezoeker zich alleen in voor de nieuwsbrief.</p>
+          <label className="check" style={{ marginTop: 16 }}><input type="checkbox" name="pq_enabled" defaultChecked={s.popups?.quiz?.enabled} />Keuzehulp op de pagina Alle kurkenboxen (knoppen per gelegenheid)</label>
+          <div className="field"><label htmlFor="pqt">Vraag</label><input id="pqt" name="pq_title" className="input" maxLength={60} defaultValue={s.popups?.quiz?.title} /></div>
+          <label className="check" style={{ marginTop: 16 }}><input type="checkbox" name="ph_enabled" defaultChecked={s.popups?.helper?.enabled} />Tip op de productpagina als iemand nog niets heeft ingevuld</label>
+          <div className="field" style={{ maxWidth: 200 }}><label htmlFor="phs">Na hoeveel seconden</label><input id="phs" name="ph_seconds" type="number" min="5" max="120" className="input" defaultValue={s.popups?.helper?.seconds} /></div>
+        </div>
+        <div className="panel">
           <h2>Bedrijfsgegevens (op facturen)</h2>
           <div className="row">
             {[['c_name', 'Naam', 'name'], ['c_address', 'Adres', 'address'], ['c_kvk', 'KvK', 'kvk'], ['c_vat', 'Btw-nummer', 'vat'], ['c_email', 'E-mail', 'email'], ['c_iban', 'IBAN', 'iban']].map(([n, l, k]) => (

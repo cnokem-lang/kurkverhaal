@@ -124,6 +124,11 @@ export async function saveShipping(formData) {
   await setSetting('gift_wrap_cents', cents(formData, 'gift_wrap') || 0);
   await setSetting('second_box', { enabled: bool(formData, 'sb_enabled'), percent: int(formData, 'sb_percent') || 10, hours: int(formData, 'sb_hours') || 48 });
   await setSetting('anniversary', { enabled: bool(formData, 'ann_enabled'), days_before: int(formData, 'ann_days') || 7 });
+  await setSetting('popups', {
+    welcome: { enabled: bool(formData, 'pw_enabled'), scroll: Math.min(90, Math.max(10, int(formData, 'pw_scroll') || 50)), title: str(formData, 'pw_title', 90), text: str(formData, 'pw_text', 240) },
+    quiz: { enabled: bool(formData, 'pq_enabled'), title: str(formData, 'pq_title', 60) },
+    helper: { enabled: bool(formData, 'ph_enabled'), seconds: Math.min(120, Math.max(5, int(formData, 'ph_seconds') || 25)) },
+  });
   await setSetting('company', {
     name: str(formData, 'c_name', 120), address: str(formData, 'c_address', 300), kvk: str(formData, 'c_kvk', 40),
     vat: str(formData, 'c_vat', 40), email: str(formData, 'c_email', 120), iban: str(formData, 'c_iban', 40),

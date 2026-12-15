@@ -616,3 +616,29 @@ html.kv-intro-on .hero2 { --hd: 3.3s; }
   :root { --r-band: 22px; --r-img: 12px; }
 }
 @media (max-width: 720px) { .hs-caption { font-size: 18px; max-width: 60%; } .hs-dot { width: 22px; } }
+
+/* Pop-ups: a card that slides up in the bottom-left corner, never a full-screen blocker */
+.pop { position: fixed; left: 20px; bottom: 20px; z-index: 900; width: min(400px, calc(100vw - 40px)); background: var(--paper); color: var(--ink);
+  border-radius: 22px; padding: 26px 24px 22px; box-shadow: 0 24px 60px rgba(30,18,10,.28), 0 0 0 1px rgba(43,29,20,.06);
+  display: flex; flex-direction: column; gap: 12px; animation: kv-pop-in .55s var(--ease) both; }
+.pop p { color: var(--muted); line-height: 1.55; font-size: 15px; }
+.pop-title { font-size: 26px; line-height: 1.1; padding-right: 28px; }
+.pop-x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--sand); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .25s ease; }
+.pop-x:hover { background: var(--line); }
+.pop-form { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.pop-form .btn { width: 100%; }
+.pop-small { font-size: 12px !important; }
+.pop-code { font-family: var(--body); letter-spacing: .08em; color: var(--ink); background: var(--sand); padding: 2px 8px; border-radius: 6px; }
+.pop-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.pop-chips .chip { transition: background .25s ease, color .25s ease, border-color .25s ease; }
+.pop-chips .chip:hover { background: var(--green); border-color: var(--green); color: var(--paper); }
+.pop-tip { width: min(340px, calc(100vw - 40px)); padding: 20px 20px 18px; }
+.pop-tip-title { font-family: var(--display); font-size: 21px; color: var(--ink) !important; padding-right: 28px; }
+.pop-tip .btn { align-self: flex-start; }
+.btn-sm { min-height: 44px; padding: 10px 20px; font-size: 15px; }
+@keyframes kv-pop-in { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 720px) {
+  .pop { left: 10px; right: 10px; width: auto; bottom: 86px; padding: 22px 18px 18px; border-radius: 20px; }
+  .pop-title { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
