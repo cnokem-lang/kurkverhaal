@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useCart, euro } from '@/lib/cart-client';
 import { SecureCheckout } from '@/components/PaymentIcons';
+import CartThumb from '@/components/CartThumb';
 
 export default function CartView({ secondBoxPercent }) {
   const { items, ready, setItems } = useCart();
@@ -34,9 +35,9 @@ export default function CartView({ secondBoxPercent }) {
         <h1 style={{ fontSize: 'clamp(30px, 7vw, 40px)' }}>Jouw winkelmand</h1>
         {items.map((i) => (
           <div key={i.key} style={{ background: '#fff', borderRadius: 20, padding: 20, display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center' }}>
-            <div style={{ width: 84, height: 112, flex: 'none', background: 'var(--walnut)', borderRadius: 4, padding: 8 }}>
-              <div style={{ background: 'var(--cream)', borderRadius: 2, height: 24 }} />
-            </div>
+            {i.slug ? (
+              <Link href={`/kurkenbox/${i.slug}`} aria-label={`${i.productName || 'Kurkenbox'} bekijken`}><CartThumb item={i} className="cthumb--cart" /></Link>
+            ) : <CartThumb item={i} className="cthumb--cart" />}
             <div style={{ flex: '1 1 200px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
               <p style={{ fontWeight: 700, fontSize: 17, color: 'var(--green)' }}>Kurkenbox {i.variantName}</p>
               {i.design?.text || i.design?.date ? <p className="small muted">{[i.design.text && `"${i.design.text}"`, i.design.date].filter(Boolean).join(' · ')}</p> : null}

@@ -64,6 +64,9 @@ export default function Configurator({ product, initialSize, giftWrapCents, tabs
       quantity: 1,
       design: { text: text.trim(), date: date.trim(), font, logo },
       anniversaryReminder: reminder,
+      previewText: preset.text || '',
+      previewDate: preset.date || '',
+      slug: product.slug,
     });
     router.push('/winkelmand');
   }

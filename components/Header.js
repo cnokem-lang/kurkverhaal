@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useCart } from '@/lib/cart-client';
+import { useCart, euro } from '@/lib/cart-client';
+import CartThumb from '@/components/CartThumb';
 
 // Header with three moments, all borrowed from the cork box:
 // - hover a link and the logo's three little lines pop above it;
@@ -32,7 +33,9 @@ function CartIcon({ color }) {
 }
 
 export default function Header({ announcement, occasions = [] }) {
-  const { items } = useCart();
+  const { items, setItems: setCart } = useCart();
+  const [cartOpen, setCartOpen] = useState(false);
+  const [subtotal, setSubtotal] = useState(null);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [drop, setDrop] = useState(false);
@@ -43,7 +46,23 @@ export default function Header({ announcement, occasions = [] }) {
   const lastY = useRef(0);
   const btnRef = useRef(null);
   const count = items.reduce((n, i) => n + (i.quantity || 1), 0);
-  const close = () => { setOpen(false); setDrop(false); };
+  const close = () => { setOpen(false); setDrop(false); setCartOpen(false); };
+  const openCart = () => {
+    if (pathname === '/winkelmand' || pathname === '/afrekenen') return;
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (min-width: 961px)').matches) return;
+    setDrop(false);
+    setCartOpen(true);
+  };
+
+  useEffect(() => {
+    if (!cartOpen || !items.length) return undefined;
+    let live = true;
+    setSubtotal(null);
+    fetch('/api/price', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items }) })
+      .then((r) => r.json()).then((d) => { if (live) setSubtotal(d.error ? items.reduce((n, i) => n + i.priceCents * (i.quantity || 1), 0) : d.subtotal); })
+      .catch(() => { if (live) setSubtotal(items.reduce((n, i) => n + i.priceCents * (i.quantity || 1), 0)); });
+    return () => { live = false; };
+  }, [cartOpen, items]);
 
   useEffect(() => { close(); }, [pathname]);
 
@@ -78,7 +97,7 @@ export default function Header({ announcement, occasions = [] }) {
   }, [drop]);
 
   const occ = occasions.filter((o) => o.photo);
-  const cls = ['header', 'hdr', scrolled && 'is-scrolled', hidden && !open && !drop && 'is-hidden', drop && 'is-drop'].filter(Boolean).join(' ');
+  const cls = ['header', 'hdr', scrolled && 'is-scrolled', hidden && !open && !drop && !cartOpen && 'is-hidden', drop && 'is-drop'].filter(Boolean).join(' ');
 
   return (
     <>
@@ -103,10 +122,46 @@ export default function Header({ announcement, occasions = [] }) {
             ))}
           </nav>
           <div className="hdr-actions">
-            <Link href="/winkelmand" className="cart-link" aria-label={`Winkelmand, ${count} producten`} onClick={close}>
-              <CartIcon color="currentColor" />
-              {count > 0 ? <span className="cart-count" key={count}>{count}</span> : null}
-            </Link>
+            <div className={`hcart${cartOpen ? ' is-open' : ''}`} onMouseEnter={openCart} onMouseLeave={() => setCartOpen(false)}
+              onFocus={openCart} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setCartOpen(false); }}>
+              <Link href="/winkelmand" className="cart-link" aria-label={`Winkelmand, ${count} producten`} onClick={close}>
+                <CartIcon color="currentColor" />
+                {count > 0 ? <span className="cart-count" key={count}>{count}</span> : null}
+              </Link>
+              <div className="hcart-panel" aria-hidden={!cartOpen}>
+                {items.length ? (
+                  <>
+                    <p className="hcart-title">Jouw winkelmand <span>({count})</span></p>
+                    <ul className="hcart-list">
+                      {items.map((i) => (
+                        <li key={i.key}>
+                          <CartThumb item={i} className="cthumb--mini" />
+                          <div className="hcart-info">
+                            <p className="hcart-name">Kurkenbox {i.variantName}</p>
+                            {i.design?.text || i.design?.date ? <p className="hcart-meta">{[i.design.text && `"${i.design.text}"`, i.design.date].filter(Boolean).join(', ')}</p> : null}
+                            <p className="hcart-meta">Aantal {i.quantity || 1}{i.giftWrap ? ', met cadeauverpakking' : ''}</p>
+                            <button type="button" className="hcart-remove" tabIndex={cartOpen ? 0 : -1} onClick={() => setCart(items.filter((x) => x.key !== i.key))}>Verwijderen</button>
+                          </div>
+                          <p className="hcart-price">{euro(i.priceCents * (i.quantity || 1))}</p>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="hcart-total"><span>Subtotaal</span><span>{subtotal == null ? '…' : euro(subtotal)}</span></div>
+                    <p className="hcart-note">Gratis verzonden in Nederland</p>
+                    <div className="hcart-actions">
+                      <Link href="/winkelmand" className="btn hcart-view" tabIndex={cartOpen ? 0 : -1} onClick={() => setCartOpen(false)}><span>Bekijk winkelmand</span></Link>
+                      <Link href="/afrekenen" className="btn btn-primary" tabIndex={cartOpen ? 0 : -1} onClick={() => setCartOpen(false)}><span>Afrekenen</span></Link>
+                    </div>
+                  </>
+                ) : (
+                  <div className="hcart-empty">
+                    <p className="hcart-title">Je winkelmand is nog leeg</p>
+                    <p className="hcart-meta">Ontwerp je eigen kurkenbox en zie hem live voor je.</p>
+                    <Link href="/kurkenbox/kurkenbox" className="btn btn-primary" tabIndex={cartOpen ? 0 : -1} onClick={() => setCartOpen(false)}><span>Ontwerp jouw box</span></Link>
+                  </div>
+                )}
+              </div>
+            </div>
             <Link href="/kurkenbox/kurkenbox" className="btn btn-primary header-cta"><span>Ontwerp jouw box</span></Link>
             <button ref={btnRef} type="button" className={`menu-btn hburger${open ? ' is-open' : ''}`} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Menu sluiten' : 'Menu openen'} onClick={() => {
               const r = btnRef.current?.getBoundingClientRect();
