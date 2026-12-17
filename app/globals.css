@@ -1059,3 +1059,24 @@ html.kv-intro-done .kv-intro { display: none; }
 html.kv-intro-out .kv-intro { animation: kvi-fade-out .6s ease forwards; }
 @keyframes kvi-fade-out { to { opacity: 0; visibility: hidden; } }
 html.kv-intro-on .kv-stage, html.kv-intro-on.kv-intro-out .kv-stage { transform: none; animation: none; }
+
+/* ===== Entrance v4 (Dec 17, 2026): drawn to move like the brand video ===== */
+.kv-intro { background: var(--green); }
+.kvi-mark2 { width: min(78vw, 560px); }
+.kvi-mark2 .kvi-logo { display: block; width: 100%; height: auto; overflow: visible; }
+/* each letter rises from the baseline, left to right, with a little overshoot */
+.kvi-l { transform: translateY(170px); animation: kvi-rise .5s linear forwards; animation-delay: calc(.3s + var(--i) * .07s); }
+@keyframes kvi-rise {
+  0% { transform: translateY(170px); animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+  65% { transform: translateY(-14px); animation-timing-function: cubic-bezier(.5,0,.5,1); }
+  100% { transform: translateY(0); }
+}
+/* the "aa" settles with a small squash, then the three marks burst out */
+.kvi-aa { transform-box: fill-box; transform-origin: 50% 100%; animation: kvi-aa .42s cubic-bezier(.3,1.5,.5,1) 1.62s both; }
+@keyframes kvi-aa { 0% { transform: scale(1, 1); } 35% { transform: scale(1.06, .9); } 70% { transform: scale(.98, 1.05); } 100% { transform: scale(1, 1); } }
+.kvi-mark2 .kvi-pop { stroke-dasharray: 1; stroke-dashoffset: 1; animation: kvi-draw .28s cubic-bezier(.2,.8,.3,1) forwards; }
+.kvi-mark2 .kvi-pop2 { animation-delay: 1.78s; } .kvi-mark2 .kvi-pop1 { animation-delay: 1.86s; } .kvi-mark2 .kvi-pop3 { animation-delay: 1.9s; }
+@media (prefers-reduced-motion: reduce) {
+  .kvi-l, .kvi-aa { animation: none; transform: none; }
+  .kvi-mark2 .kvi-pop { animation: none; stroke-dashoffset: 0; }
+}
