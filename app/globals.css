@@ -1011,3 +1011,27 @@ aside.card { background: linear-gradient(160deg, rgba(255,255,255,.62), rgba(236
 .b3d-left, .b3d-right, .b3d-top, .b3d-bottom { background-color: #5A341C; }
 .b3d-right { filter: saturate(.78) brightness(.6); } .b3d-left { filter: saturate(.78) brightness(.7); }
 .b3d-top { filter: saturate(.78) brightness(.85); } .b3d-bottom { filter: saturate(.78) brightness(.45); }
+
+/* Floating box: fills with corks as you scroll down any page */
+.fbox { position: fixed; right: 22px; bottom: 22px; z-index: 80; display: flex; align-items: center; gap: 10px; flex-direction: row-reverse; text-decoration: none;
+  opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .4s ease, transform .5s var(--ease); }
+.fbox.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.fbox-box { width: 62px; box-shadow: 0 16px 30px -14px rgba(43,29,20,.6), 0 4px 10px -4px rgba(43,29,20,.4); transition: transform .4s var(--ease); }
+.fbox-box .kbox-print { display: none; }
+.fbox:hover .fbox-box, .fbox:focus-visible .fbox-box { transform: translateY(-3px) rotate(-3deg); }
+.fbox-label { padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums;
+  background: rgba(250,247,241,.82); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 10px 24px -16px rgba(43,29,20,.5);
+  opacity: 0; transform: translateX(8px); transition: opacity .3s ease, transform .4s var(--ease); }
+.fbox:hover .fbox-label, .fbox:focus-visible .fbox-label, .fbox.is-full .fbox-label { opacity: 1; transform: none; }
+.fbox.is-full .fbox-box { animation: fbox-full .7s cubic-bezier(.3,1.6,.5,1); }
+.fbox.is-full .fbox-label { background: color-mix(in srgb, var(--green) 92%, transparent); color: var(--paper); border-color: rgba(255,255,255,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 10px 24px -14px rgba(20,14,10,.6); }
+@keyframes fbox-full { 0% { transform: scale(1); } 40% { transform: scale(1.14) rotate(-4deg); } 100% { transform: scale(1); } }
+html.kv-menu-open .fbox { opacity: 0; pointer-events: none; }
+@media (max-width: 720px) {
+  body:has(.pop) .fbox { opacity: 0; pointer-events: none; }
+  .fbox { right: 12px; bottom: 84px; }
+  .fbox-box { width: 46px; }
+  .fbox-label { font-size: 12px; padding: 6px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .fbox, .fbox-box, .fbox-label { transition: none; } .fbox.is-full .fbox-box { animation: none; } }

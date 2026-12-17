@@ -12,6 +12,7 @@ import CartThumb from '@/components/CartThumb';
 // It tucks away while you scroll down and comes back when you scroll up.
 
 const LINKS = [
+  { href: '/', label: 'Home' },
   { href: '/kurkenboxen', label: 'Kurkenboxen', drop: true },
   { href: '/#cadeaus', label: 'Cadeaus' },
   { href: '/ons-verhaal', label: 'Ons verhaal' },
