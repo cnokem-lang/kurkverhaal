@@ -162,9 +162,10 @@ button, input, select, textarea { font: inherit; }
    Plays on every full page load (click or key skips it).
    0.1-0.7 s an outline of a cork box draws itself;
    0.6-1.25 s the "k" drops into the box and bounces; 1.0-1.8 s its three lines drop in one after another;
-   1.95-2.35 s the box steps back; 2.1-2.9 s the logo writes in; 2.95-3.45 s the tagline fades in; 3.9-4.6 s the green screen lifts away. */
+   1.95-2.35 s the box steps back; 2.1-2.9 s the logo writes in; 2.95-3.45 s the tagline fades in; 3.9-4.9 s the green screen turns away like the face of a cube and the shop turns in. */
 .kv-intro { position: fixed; inset: 0; z-index: 1000; background: var(--green-deep); display: grid; place-items: center;
-  animation: kvi-lift .7s cubic-bezier(.7,0,.2,1) 3.9s forwards; }
+  transform-origin: 100% 50%; backface-visibility: hidden;
+  animation: kvi-cube-out 1s cubic-bezier(.65,0,.25,1) 3.9s forwards; }
 .kvi-inner { display: grid; place-items: center; padding: 24px; }
 .kvi-inner > * { grid-area: 1 / 1; }
 .kvi-iconwrap { width: min(40vw, 170px); animation: kvi-icon-out .4s cubic-bezier(.6,0,.4,1) 1.95s forwards; }
@@ -202,7 +203,17 @@ button, input, select, textarea { font: inherit; }
 @keyframes kvi-wipe { to { clip-path: inset(0 0 0 0); } }
 @keyframes kvi-draw { to { stroke-dashoffset: 0; } }
 @keyframes kvi-bounce { 0% { transform: scale(1); } 45% { transform: scale(1.045) translateY(-3px); } 100% { transform: scale(1); } }
-@keyframes kvi-lift { to { transform: translateY(-100%); visibility: hidden; } }
+/* cube turn: the green intro is one face of a box, the shop is the next face */
+@keyframes kvi-cube-out {
+  0% { transform: perspective(1800px) translateX(0) rotateY(0); filter: brightness(1); }
+  100% { transform: perspective(1800px) translateX(-100%) rotateY(-90deg); filter: brightness(.45); visibility: hidden; }
+}
+@keyframes kvs-cube-in {
+  0% { transform: perspective(1800px) translateX(100%) rotateY(90deg); filter: brightness(.6); }
+  100% { transform: perspective(1800px) translateX(0) rotateY(0); filter: brightness(1); }
+}
+html.kv-intro-on { overflow: hidden; }
+html.kv-intro-on .kv-stage { transform-origin: 0% 50%; backface-visibility: hidden; animation: kvs-cube-in 1s cubic-bezier(.65,0,.25,1) 3.9s both; }
 html.kv-intro-on body { overflow: hidden; }
 html.kv-no-intro .kv-intro { display: none; }
 html.kv-intro-skip .kv-intro { animation: kvi-skip .35s ease forwards; }
@@ -398,7 +409,7 @@ h1, h2, h3 { font-family: var(--display); font-stretch: normal; font-weight: 500
 .hero2-note { font-size: 14px; color: var(--muted); }
 .hero2-copy > * { animation: kv-rise .8s var(--ease) both; animation-delay: calc(var(--hd, .1s) + var(--i, 0) * .09s); }
 .hero2-copy > :nth-child(2) { --i: 1; } .hero2-copy > :nth-child(3) { --i: 2; } .hero2-copy > :nth-child(4) { --i: 3; }
-html.kv-intro-on .hero2 { --hd: 3.7s; }
+html.kv-intro-on .hero2 { --hd: 4.5s; }
 @keyframes kv-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 .hero2-media { position: relative; min-height: 520px; background: var(--sand); }
 .hs { position: absolute; inset: 0; overflow: hidden; }
@@ -819,3 +830,78 @@ html.kv-menu-open body { overflow: hidden; }
   .mmenu-links a, .mmenu-occ, .mmenu-foot { opacity: 1; }
   .mmenu.is-open .mmenu-links a, .mmenu.is-open .mmenu-occ, .mmenu.is-open .mmenu-foot { animation: none; }
 }
+
+@media (prefers-reduced-motion: reduce) { html.kv-intro-on .kv-stage { animation: none !important; } }
+
+/* ===== Liquid glass (Dec 17, 2026): same colours, now with depth, gloss and light ===== */
+:root {
+  --glass: rgba(255,255,255,.58);
+  --glass-strong: rgba(255,255,255,.74);
+  --glass-edge: rgba(255,255,255,.85);
+  --glass-blur: blur(22px) saturate(1.6);
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(43,29,20,.06), 0 30px 60px -32px rgba(43,29,20,.38);
+  --sheen: linear-gradient(105deg, transparent 32%, rgba(255,255,255,.42) 47%, rgba(255,255,255,.1) 55%, transparent 68%);
+}
+
+/* buttons: a glossy top, a soft inner edge, and a streak of light that passes over on hover */
+.btn { -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -2px 6px rgba(0,0,0,.14), 0 12px 26px -16px rgba(20,14,10,.6);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), background-color .3s ease, color .3s ease; }
+.btn::before, .btn-primary::before, .btn-ghost::before, .btn-light::before, .btn-accent::before, .mmenu-cta::before {
+  background: var(--sheen); transform: translateX(-130%); transition: transform .9s var(--ease); }
+.btn::after { content: ''; position: absolute; left: 6%; right: 6%; top: 1px; height: 48%; z-index: -1; border-radius: 999px 999px 40% 40%;
+  background: linear-gradient(to bottom, rgba(255,255,255,.26), rgba(255,255,255,0)); pointer-events: none; }
+.btn:hover, .btn:focus-visible { transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -2px 6px rgba(0,0,0,.12), 0 18px 34px -16px rgba(20,14,10,.6); }
+.btn:hover::before, .btn:focus-visible::before { transform: translateX(130%); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn-primary { background: color-mix(in srgb, var(--green) 90%, transparent); color: var(--paper); }
+.btn-primary:hover, .btn-primary:focus-visible { background: color-mix(in srgb, var(--green) 96%, transparent); color: var(--paper); }
+.btn-ghost, .hcart-view { background: rgba(255,255,255,.42); color: var(--ink); border: 1px solid rgba(43,29,20,.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 24px -18px rgba(20,14,10,.5); }
+.btn-ghost:hover, .btn-ghost:focus-visible, .hcart-view:hover, .hcart-view:focus-visible { background: rgba(255,255,255,.75); color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 16px 30px -18px rgba(20,14,10,.5); }
+.btn-ghost::after, .hcart-view::after { background: linear-gradient(to bottom, rgba(255,255,255,.7), rgba(255,255,255,0)); }
+.btn-light, .btn-accent { background: rgba(247,242,234,.62); color: var(--ink); border: 1px solid var(--glass-edge); }
+.btn-light:hover, .btn-light:focus-visible, .btn-accent:hover, .btn-accent:focus-visible { background: rgba(247,242,234,.86); color: var(--ink); }
+.btn-light::after, .btn-accent::after { background: linear-gradient(to bottom, rgba(255,255,255,.75), rgba(255,255,255,0)); }
+.mmenu-cta { background: color-mix(in srgb, var(--tan) 88%, transparent); color: var(--ink); border: 1px solid rgba(255,255,255,.35); }
+
+/* panels and cards float as frosted glass */
+.hcart-panel, .hpanel, .pop, .sort-menu > div {
+  background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); }
+.hdr.is-scrolled, .hdr.is-drop { background: rgba(247,242,234,.62); box-shadow: inset 0 -1px 0 rgba(255,255,255,.7), 0 10px 30px -22px rgba(43,29,20,.45); }
+.securepay { background: rgba(255,255,255,.45); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+aside.card { background: linear-gradient(160deg, rgba(255,255,255,.62), rgba(236,226,210,.55)); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); }
+.pop-x { background: rgba(255,255,255,.6); box-shadow: inset 0 1px 0 #fff; }
+
+/* small controls on photos and rails */
+.ps-btn { background: rgba(255,255,255,.5); border: 1px solid var(--glass-edge); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(20,14,10,.45); }
+.ps-btn:hover { background: rgba(255,255,255,.85); color: var(--ink); }
+.pcard-badge { background: rgba(247,242,234,.7); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,.7); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.pcard-cta { background: rgba(43,29,20,.55); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+.chip { background: rgba(255,255,255,.4); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); transition: background .3s ease; }
+.chip:hover { background: rgba(255,255,255,.75); }
+.hburger { border-radius: 50%; }
+.cart-count { box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+@media (prefers-reduced-motion: reduce) { .btn::before { display: none; } .btn:hover { transform: none; } }
+/* glass refinement: thinner rim light, softer shadow, gloss over the full pill */
+.btn { box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 1px rgba(255,255,255,.07), inset 0 -1px 0 rgba(0,0,0,.22), 0 6px 18px -10px rgba(20,14,10,.5); }
+.btn:hover, .btn:focus-visible { box-shadow: inset 0 1px 0 rgba(255,255,255,.42), inset 0 0 0 1px rgba(255,255,255,.1), inset 0 -1px 0 rgba(0,0,0,.2), 0 12px 26px -12px rgba(20,14,10,.5); }
+.btn::after { left: 0; right: 0; top: 0; bottom: 0; height: auto; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.05) 46%, rgba(255,255,255,0) 54%, rgba(255,255,255,.07) 100%); }
+.btn-ghost, .hcart-view { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 6px 18px -12px rgba(20,14,10,.4); }
+.btn-ghost::after, .hcart-view::after, .btn-light::after, .btn-accent::after { background: linear-gradient(180deg, rgba(255,255,255,.65) 0%, rgba(255,255,255,.1) 50%, rgba(255,255,255,0) 56%); }
+/* panels over photos need to stay readable: more frost, less see-through */
+.hcart-panel, .hpanel, .pop, .sort-menu > div { background: rgba(250,247,241,.88); -webkit-backdrop-filter: blur(30px) saturate(1.5); backdrop-filter: blur(30px) saturate(1.5); }
+/* the header's frost lives on its own layer, so panels inside the header can frost too */
+.hdr, .hdr.is-scrolled, .hdr.is-drop { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; isolation: isolate; }
+.hdr::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgba(247,242,234,.92);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .35s ease; }
+.hdr.is-scrolled::before, .hdr.is-drop::before { background: rgba(247,242,234,.66); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }

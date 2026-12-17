@@ -16,9 +16,11 @@ export default async function ShopLayout({ children }) {
   return (
     <>
       <IntroLoader />
-      <Header announcement={content.announcement?.text} occasions={menuOcc} />
-      <main>{children}</main>
-      <Footer content={content} />
+      <div className="kv-stage">
+        <Header announcement={content.announcement?.text} occasions={menuOcc} />
+        <main>{children}</main>
+        <Footer content={content} />
+      </div>
       <ScrollReveal />
       <Popups config={{ ...settings.popups }} occasions={occasions} />
     </>
