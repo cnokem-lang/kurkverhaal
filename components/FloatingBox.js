@@ -6,7 +6,7 @@ import BoxFront from '@/components/BoxFront';
 
 // A small box in the corner that fills with corks as you scroll down any page.
 // When the page is read to the end, the box is full and invites you to design your own.
-const MAX = 34;
+const MAX = 15;
 const HIDE_ON = ['/winkelmand', '/afrekenen', '/bedankt'];
 
 export default function FloatingBox() {
@@ -44,7 +44,7 @@ export default function FloatingBox() {
   return (
     <Link href="/kurkenbox/kurkenbox" className={`fbox${shown ? ' is-on' : ''}${full ? ' is-full' : ''}`} tabIndex={shown ? 0 : -1}
       aria-label={full ? 'Je box is vol. Ontwerp jullie eigen kurkenbox' : `Je box vult zich terwijl je leest: ${corks} kurken. Ontwerp jullie eigen kurkenbox`}>
-      <BoxFront corks={corks} text="" date="" className="fbox-box" />
+      <BoxFront corks={corks} big text="" date="" className="fbox-box" />
       <span className="fbox-label">{full ? 'Vol! Ontwerp die van jullie' : `${corks} ${corks === 1 ? 'kurk' : 'kurken'}`}</span>
     </Link>
   );

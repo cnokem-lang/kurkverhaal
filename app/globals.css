@@ -1080,3 +1080,18 @@ html.kv-intro-on .kv-stage, html.kv-intro-on.kv-intro-out .kv-stage { transform:
   .kvi-l, .kvi-aa { animation: none; transform: none; }
   .kvi-mark2 .kvi-pop { animation: none; stroke-dashoffset: 0; }
 }
+
+/* story: 15 corks, shorter scroll */
+.story3 { height: 170vh; }
+@media (max-width: 860px) { .story3 { height: 160vh; } }
+
+/* cork cursor: a wine-stained cork as the pointer, a plain cork tilted over things you can click */
+@media (hover: hover) and (pointer: fine) {
+  html, body { cursor: url('/cursor/cork.png') 3 3, auto; cursor: -webkit-image-set(url('/cursor/cork.png') 1x, url('/cursor/cork@2x.png') 2x) 3 3, auto; cursor: image-set(url('/cursor/cork.png') 1x, url('/cursor/cork@2x.png') 2x) 3 3, auto; }
+  a, button, label, summary, select, [role="button"], .pcard, .hcork, .b3d-scene, .ps-btn, .option, .chip, .pdp-thumb {
+    cursor: url('/cursor/cork-hover.png') 3 2, pointer !important;
+    cursor: -webkit-image-set(url('/cursor/cork-hover.png') 1x, url('/cursor/cork-hover@2x.png') 2x) 3 2, pointer !important;
+    cursor: image-set(url('/cursor/cork-hover.png') 1x, url('/cursor/cork-hover@2x.png') 2x) 3 2, pointer !important; }
+  input, textarea, [contenteditable="true"] { cursor: text !important; }
+  button:disabled { cursor: not-allowed !important; }
+}

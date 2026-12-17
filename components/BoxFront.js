@@ -3,10 +3,12 @@ import Cork, { pileLayout } from '@/components/Cork';
 
 const FONTS = { modern: 'var(--body)', klassiek: 'var(--display)', speels: '"Trebuchet MS", sans-serif' };
 const PILE = pileLayout(72, 5);
+const BIG = pileLayout(24, 9, 3);
 
 // The front of a Kurkverhaal box, drawn: stained pine frame, wooden back, the customer's print,
 // a glass pane and corks piled up inside. `corks` sets how many corks are in it.
-export default function BoxFront({ text = 'Sanne & Daan', date = '14 · 06 · 2025', font = 'modern', logo = '', corks = 0, className = '', drop = true }) {
+export default function BoxFront({ text = 'Sanne & Daan', date = '14 · 06 · 2025', font = 'modern', logo = '', corks = 0, className = '', drop = true, big = false }) {
+  const pile = big ? BIG : PILE;
   return (
     <div className={`kbox ${className}`}>
       <div className="kbox-inner">
@@ -16,7 +18,7 @@ export default function BoxFront({ text = 'Sanne & Daan', date = '14 · 06 · 20
           {date ? <p className="kbox-sub">{date}</p> : null}
         </div>
         <div className="kbox-corks">
-          {PILE.slice(0, Math.max(0, Math.min(PILE.length, corks))).map((c, i) => (
+          {pile.slice(0, Math.max(0, Math.min(pile.length, corks))).map((c, i) => (
             <span key={c.seed} className={`kbox-cork${drop ? ' is-drop' : ''}`}
               style={{ left: `${c.x}%`, bottom: `${c.y}%`, width: `${c.w}%`, '--rot': `${c.rot}deg`, '--fall': `${110 - c.y}cqh`, '--d': `${(i % 3) * 40}ms` }}>
               <Cork seed={c.seed} kind={c.kind} />

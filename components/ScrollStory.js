@@ -12,7 +12,7 @@ const MOMENTS = [
   { title: 'Elk jaar weer', text: 'Jubilea, verjaardagen, gewone vrijdagen. Elke kurk een moment.' },
   { title: 'Elke kurk een verhaal', text: 'Eén box met jullie namen erop, en alles wat jullie samen gevierd hebben erin.' },
 ];
-const FULL = 46;
+const FULL = 15;
 
 export default function ScrollStory() {
   const ref = useRef(null);
@@ -40,7 +40,7 @@ export default function ScrollStory() {
     return (
       <section className="story3 story3--still" aria-label="Elke kurk een verhaal">
         <div className="wrap story3-still">
-          <BoxFront corks={FULL} drop={false} className="story3-box" />
+          <BoxFront corks={FULL} big drop={false} className="story3-box" />
           <ol className="story3-list">{MOMENTS.map((m) => <li key={m.title}><h3>{m.title}</h3><p>{m.text}</p></li>)}</ol>
         </div>
       </section>
@@ -67,7 +67,7 @@ export default function ScrollStory() {
               {MOMENTS.map((x, i) => <span key={x.title} className={i <= step ? 'is-on' : ''} />)}
             </div>
           </div>
-          <BoxFront corks={corks} className="story3-box" />
+          <BoxFront corks={corks} big className="story3-box" />
         </div>
       </div>
     </section>

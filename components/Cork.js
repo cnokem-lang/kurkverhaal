@@ -68,19 +68,19 @@ export default function Cork({ seed = 1, kind = 'side', className = '', style })
 }
 
 // Where corks land in a box: rows from the bottom up, slightly turned, some showing their end.
-export function pileLayout(count, seed = 3) {
+export function pileLayout(count, seed = 3, perRow = 5) {
   const r = rng(seed);
   const out = [];
-  const perRow = 5;
+  const k = 5 / perRow;
   for (let i = 0; i < count; i += 1) {
     const row = Math.floor(i / perRow);
     const col = i % perRow;
     const end = r() < 0.2;
-    const w = end ? 11 : 19 + r() * 2; // % of box width
+    const w = (end ? 11 : 19 + r() * 2) * k; // % of box width
     const x = (col + (row % 2 ? 0.5 : 0.1)) * (100 / (perRow + 0.6)) + (r() - 0.5) * 5;
-    const y = row * 6.2 + (r() - 0.5) * 2.5; // % from the bottom
+    const y = row * 6.2 * k + (r() - 0.5) * 2.5; // % from the bottom
     const rot = end ? 0 : (r() - 0.5) * 70;
-    out.push({ seed: seed * 100 + i, kind: end ? 'end' : 'side', x: Math.max(-2, Math.min(86, x)), y, w, rot });
+    out.push({ seed: seed * 100 + i, kind: end ? 'end' : 'side', x: Math.max(-2, Math.min(100 - w + 2, x)), y, w, rot });
   }
   return out;
 }
