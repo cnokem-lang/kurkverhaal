@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { addToCart, euro } from '@/lib/cart-client';
 import { SecureCheckout } from '@/components/PaymentIcons';
+import Box3D from '@/components/Box3D';
+import { flyToCart } from '@/lib/fly-to-cart';
 
 const FONTS = [
   { id: 'modern', label: 'Modern', css: 'var(--body)' },
@@ -31,7 +33,7 @@ export default function Configurator({ product, initialSize, giftWrapCents, tabs
   const fontCss = FONTS.find((f) => f.id === font)?.css;
   const isLarge = product.variants.indexOf(variant) > 0;
   const images = product.images || [];
-  const slides = product.personalizable ? ['preview', ...images] : images;
+  const slides = product.personalizable ? ['preview', '3d', ...images] : images;
   const current = slides[slide] || slides[0];
 
   async function upload(e) {
@@ -68,10 +70,12 @@ export default function Configurator({ product, initialSize, giftWrapCents, tabs
       previewDate: preset.date || '',
       slug: product.slug,
     });
-    router.push('/winkelmand');
+    flyToCart(document.querySelector('.pdp-main'), () => {
+      if (!window.matchMedia('(hover: hover) and (min-width: 961px)').matches) router.push('/winkelmand');
+    });
   }
 
-  const edit = (setter) => (e) => { setter(e.target.value); setSlide(0); };
+  const edit = (setter) => (e) => { setter(e.target.value); setSlide((sl) => (slides[sl] === '3d' ? sl : 0)); };
 
   return (
     <div className="pdp">
@@ -87,6 +91,8 @@ export default function Configurator({ product, initialSize, giftWrapCents, tabs
               </div>
               <span className="pdp-live">Live voorbeeld, {variant?.name?.toLowerCase()} formaat</span>
             </div>
+          ) : current === '3d' ? (
+            <Box3D text={text || preset.text || 'Jullie namen'} date={date || preset.date || ''} font={font} logo={logo} startCorks={isLarge ? 26 : 14} />
           ) : current ? (
             <img src={current} alt={`${product.name}, foto ${slide}`} />
           ) : null}
@@ -94,8 +100,8 @@ export default function Configurator({ product, initialSize, giftWrapCents, tabs
         {slides.length > 1 ? (
           <div className="pdp-thumbs" role="list" aria-label="Foto’s">
             {slides.map((s, i) => (
-              <button key={i} type="button" role="listitem" className="pdp-thumb" aria-pressed={i === slide} onClick={() => setSlide(i)} aria-label={s === 'preview' ? 'Live voorbeeld' : `Foto ${i}`}>
-                {s === 'preview' ? <span>Jouw ontwerp</span> : <img src={s} alt="" loading="lazy" />}
+              <button key={i} type="button" role="listitem" className="pdp-thumb" aria-pressed={i === slide} onClick={() => setSlide(i)} aria-label={s === 'preview' ? 'Live voorbeeld' : s === '3d' ? 'Bekijk in 3D' : `Foto ${i}`}>
+                {s === 'preview' ? <span>Jouw ontwerp</span> : s === '3d' ? <span className="pdp-thumb-3d"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z" /><path d="M3 7l9 5 9-5M12 12v10" /></svg>3D</span> : <img src={s} alt="" loading="lazy" />}
               </button>
             ))}
           </div>

@@ -36,6 +36,8 @@ export default function Header({ announcement, occasions = [] }) {
   const { items, setItems: setCart } = useCart();
   const [cartOpen, setCartOpen] = useState(false);
   const [subtotal, setSubtotal] = useState(null);
+  const [bump, setBump] = useState(0);
+  const cartHover = useRef(false);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [drop, setDrop] = useState(false);
@@ -53,6 +55,23 @@ export default function Header({ announcement, occasions = [] }) {
     setDrop(false);
     setCartOpen(true);
   };
+
+  useEffect(() => {
+    let t = 0;
+    const show = () => setHidden(false);
+    const added = () => {
+      setHidden(false);
+      setBump((n) => n + 1);
+      if (window.matchMedia('(hover: hover) and (min-width: 961px)').matches) {
+        setDrop(false); setCartOpen(true);
+        clearTimeout(t);
+        t = setTimeout(() => { if (!cartHover.current) setCartOpen(false); }, 4000);
+      }
+    };
+    window.addEventListener('kv-fly-start', show);
+    window.addEventListener('kv-cart-added', added);
+    return () => { clearTimeout(t); window.removeEventListener('kv-fly-start', show); window.removeEventListener('kv-cart-added', added); };
+  }, []);
 
   useEffect(() => {
     if (!cartOpen || !items.length) return undefined;
@@ -122,9 +141,9 @@ export default function Header({ announcement, occasions = [] }) {
             ))}
           </nav>
           <div className="hdr-actions">
-            <div className={`hcart${cartOpen ? ' is-open' : ''}`} onMouseEnter={openCart} onMouseLeave={() => setCartOpen(false)}
+            <div className={`hcart${cartOpen ? ' is-open' : ''}`} onMouseEnter={() => { cartHover.current = true; openCart(); }} onMouseLeave={() => { cartHover.current = false; setCartOpen(false); }}
               onFocus={openCart} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setCartOpen(false); }}>
-              <Link href="/winkelmand" className="cart-link" aria-label={`Winkelmand, ${count} producten`} onClick={close}>
+              <Link href="/winkelmand" className={`cart-link${bump ? ' is-bump' : ''}`} key={`c${bump}`} aria-label={`Winkelmand, ${count} producten`} onClick={close}>
                 <CartIcon color="currentColor" />
                 {count > 0 ? <span className="cart-count" key={count}>{count}</span> : null}
               </Link>

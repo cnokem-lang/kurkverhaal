@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 // another; two-column rows come in from the left and right; photos zoom in softly.
 // Content is only hidden once this script runs, so the site still works without JS,
 // and nothing moves for people who turned on "reduce motion".
-const ROOTS = 'main section:not(.hero):not(.hero2):not(.mq), main article, main > div > div, footer.footer > div';
+const ROOTS = 'main section:not(.hero):not(.hero2):not(.mq):not(.story3), main article, main > div > div, footer.footer > div';
 
 function blocksOf(container, out) {
   for (const child of container.children) {

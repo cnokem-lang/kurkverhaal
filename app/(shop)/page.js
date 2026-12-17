@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import HeroSlides from '@/components/HeroSlides';
 import ProductSlider from '@/components/ProductSlider';
+import ScrollStory from '@/components/ScrollStory';
+import HeroCorks from '@/components/HeroCorks';
 import Newsletter from '@/components/Newsletter';
 import SocialLinks from '@/components/SocialLinks';
 import StickyCta from '@/components/StickyCta';
@@ -45,6 +47,7 @@ export default async function Home() {
             <Link href="/kurkenboxen" className="tlink">Bekijk alle ontwerpen</Link>
           </div>
           <p className="hero2-note">Vanaf {fromPrice}, gratis verzonden in Nederland</p>
+          <HeroCorks />
         </div>
         <div className="hero2-media">
           <HeroSlides slides={SLIDES} />
@@ -70,6 +73,8 @@ export default async function Home() {
           {catalog.map((p, i) => <ProductCard key={p.id} product={p} eager={i < 2} className="ps-item" />)}
         </ProductSlider>
       </section>
+
+      <ScrollStory />
 
       <section className="section occ-sec" id="cadeaus">
         <div className="wrap">
