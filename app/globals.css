@@ -1035,3 +1035,27 @@ html.kv-menu-open .fbox { opacity: 0; pointer-events: none; }
   .fbox-label { font-size: 12px; padding: 6px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .fbox, .fbox-box, .fbox-label { transition: none; } .fbox.is-full .fbox-box { animation: none; } }
+
+/* ===== Entrance v3 (Dec 17, 2026): the brand video, then the cube turn ===== */
+.kv-intro { background: #1D372D; animation: none; display: grid; place-items: center; }
+html.kv-intro-out .kv-intro { animation: kvi-cube-out 1s cubic-bezier(.65,0,.25,1) forwards; }
+html.kv-intro-on .kv-stage { animation: none; transform: perspective(1800px) translateX(100%) rotateY(90deg); transform-origin: 0% 50%; backface-visibility: hidden; }
+html.kv-intro-on.kv-intro-out .kv-stage { transform: none; animation: kvs-cube-in 1s cubic-bezier(.65,0,.25,1) both; }
+html.kv-intro-on .hero2 { --hd: 99s; }
+html.kv-intro-out .hero2 { --hd: .6s; }
+.kvi-video { display: block; width: min(100vw, 1100px); max-height: 100vh; aspect-ratio: 832 / 464; object-fit: cover; background: #1D372D;
+  -webkit-mask-image: radial-gradient(75% 70% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(75% 70% at 50% 50%, #000 62%, transparent 100%); }
+@media (max-width: 720px) { .kvi-video { width: 100vw; } }
+@media (prefers-reduced-motion: reduce) {
+  html.kv-intro-out .kv-intro { animation: kvi-skip .4s ease forwards !important; }
+  html.kv-intro-on .kv-stage, html.kv-intro-on.kv-intro-out .kv-stage { transform: none; animation: none !important; }
+}
+html.kv-intro-done .kv-intro { display: none; }
+/* story section: shorter scroll, same story */
+.story3 { height: 230vh; }
+@media (max-width: 860px) { .story3 { height: 210vh; } }
+
+/* entrance without the cube: when the video ends the green screen simply fades away */
+html.kv-intro-out .kv-intro { animation: kvi-fade-out .6s ease forwards; }
+@keyframes kvi-fade-out { to { opacity: 0; visibility: hidden; } }
+html.kv-intro-on .kv-stage, html.kv-intro-on.kv-intro-out .kv-stage { transform: none; animation: none; }
