@@ -3,7 +3,6 @@ import Footer from '@/components/Footer';
 import ScrollReveal from '@/components/ScrollReveal';
 import IntroLoader from '@/components/IntroLoader';
 import Magnetic from '@/components/Magnetic';
-import FloatingBox from '@/components/FloatingBox';
 import Popups from '@/components/Popups';
 import { getContent, getSettings, getCatalog, tagSlug, occasions as occasionList } from '@/lib/site';
 
@@ -25,7 +24,6 @@ export default async function ShopLayout({ children }) {
       </div>
       <ScrollReveal />
       <Magnetic />
-      <FloatingBox />
       <Popups config={{ ...settings.popups }} occasions={occasions} />
     </>
   );
