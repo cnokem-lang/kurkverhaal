@@ -1,7 +1,7 @@
 // Payment method marks. Logos: Iconify "logos" set (CC0) and PaymentFont (OFL/MIT) for iDEAL and Klarna.
 // Only the methods switched on in Mollie for the Netherlands. Add Bancontact here when Belgium opens.
 export const METHODS = [
-  { key: 'ideal', label: 'iDEAL' },
+  { key: 'ideal', label: 'iDEAL | Wero', src: '/payment/ideal-wero.png' },
   { key: 'visa', label: 'Visa' },
   { key: 'mastercard', label: 'Mastercard' },
   { key: 'amex', label: 'American Express' },
@@ -15,7 +15,7 @@ export function PaymentIcons({ className = '' }) {
     <ul className={`payicons ${className}`} aria-label="Betaalmethoden">
       {METHODS.map((m) => (
         <li key={m.key} className={`payicon payicon--${m.key}`}>
-          <img src={`/payment/${m.key}.svg`} alt={m.label} width="38" height="20" loading="lazy" />
+          <img src={m.src || `/payment/${m.key}.svg`} alt={m.label} width="38" height="20" loading="lazy" />
         </li>
       ))}
     </ul>

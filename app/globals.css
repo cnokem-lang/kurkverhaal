@@ -1225,3 +1225,11 @@ html.kv-intro-on .kv-stage, html.kv-intro-on.kv-intro-out .kv-stage { transform:
 }
 @media (max-width: 380px) { .sizes-options { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .sizes-box { transition: none; } }
+
+/* sort menu opens above the product cards (cards get their own layer from the reveal animation) */
+.coll-bar, .sort, .sort-menu { position: relative; z-index: 40; }
+.sort-menu > div { z-index: 41; }
+/* iDEAL | Wero mark needs a wider card */
+.payicon--ideal { width: 66px; padding: 4px 6px; }
+.payicons--footer .payicon--ideal { width: 58px; }
+@media (max-width: 480px) { .securepay .payicon--ideal { width: 54px; } }
