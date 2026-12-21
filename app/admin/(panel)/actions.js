@@ -1,4 +1,5 @@
 'use server';
+import { FONT_IDS } from '@/lib/fonts';
 import bcrypt from 'bcryptjs';
 import { generateSecret, verifySync } from 'otplib';
 import { revalidatePath } from 'next/cache';
@@ -53,7 +54,7 @@ export async function saveProduct(formData) {
   const slug = slugify(str(formData, 'slug', 80) || name);
   const images = str(formData, 'images', 4000).split('\n').map((s) => s.trim()).filter((s) => /^https:\/\/|^\/(?!\/)/.test(s));
   const tags = str(formData, 'tags', 400).split(',').map((t) => slugify(t.trim())).filter(Boolean).slice(0, 12);
-  const font = ['modern', 'klassiek', 'speels'].includes(str(formData, 'preset_font')) ? str(formData, 'preset_font') : 'modern';
+  const font = FONT_IDS.includes(str(formData, 'preset_font')) ? str(formData, 'preset_font') : 'modern';
   const preset = { text: str(formData, 'preset_text', 60), date: str(formData, 'preset_date', 30), font };
   const vals = [str(formData, 'category_id') ? int(formData, 'category_id') : null, slug, name, str(formData, 'description', 4000),
     bool(formData, 'personalizable'), JSON.stringify(images), bool(formData, 'active'), int(formData, 'sort_order') || 0,

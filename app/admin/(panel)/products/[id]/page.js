@@ -1,3 +1,4 @@
+import { PRINT_FONTS } from '@/lib/fonts';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireAdmin } from '@/lib/auth';
@@ -36,7 +37,7 @@ export default async function ProductEdit({ params }) {
         <div className="row">
           <div className="field"><label htmlFor="pt">Voorbeeldtekst in het ontwerp</label><input id="pt" name="preset_text" className="input" maxLength={60} defaultValue={p.preset?.text || ''} /></div>
           <div className="field"><label htmlFor="pd">Voorbeelddatum of tweede regel</label><input id="pd" name="preset_date" className="input" maxLength={30} defaultValue={p.preset?.date || ''} /></div>
-          <div className="field"><label htmlFor="pf">Lettertype</label><select id="pf" name="preset_font" className="input" defaultValue={p.preset?.font || 'modern'}><option value="modern">Modern</option><option value="klassiek">Klassiek</option><option value="speels">Speels</option></select></div>
+          <div className="field"><label htmlFor="pf">Lettertype</label><select id="pf" name="preset_font" className="input" defaultValue={p.preset?.font || 'modern'}>{PRINT_FONTS.map((f) => <option key={f.id} value={f.id}>{f.label} ({f.name})</option>)}</select></div>
         </div>
         <div className="field"><label htmlFor="desc">Omschrijving</label><textarea id="desc" name="description" rows={4} className="input" defaultValue={p.description} /></div>
         <div className="field"><label htmlFor="imgs">Foto’s (één link per regel)</label><textarea id="imgs" name="images" rows={3} className="input" defaultValue={(p.images || []).join('\n')} placeholder="https://images.unsplash.com/..." /></div>

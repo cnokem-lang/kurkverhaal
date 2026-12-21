@@ -1,7 +1,7 @@
 'use client';
 import Cork, { pileLayout } from '@/components/Cork';
 
-const FONTS = { modern: 'var(--body)', klassiek: 'var(--display)', speels: '"Trebuchet MS", sans-serif' };
+import { fontById } from '@/lib/fonts';
 const PILE = pileLayout(72, 5);
 const BIG = pileLayout(24, 9, 3);
 
@@ -12,9 +12,9 @@ export default function BoxFront({ text = 'Sanne & Daan', date = '14 · 06 · 20
   return (
     <div className={`kbox ${className}`}>
       <div className="kbox-inner">
-        <div className="kbox-print" style={{ fontFamily: FONTS[font] || FONTS.modern }}>
+        <div className="kbox-print">
           {logo ? <img src={logo} alt="" /> : null}
-          <p className="kbox-main" style={{ fontWeight: font === 'klassiek' ? 500 : 700 }}>{text}</p>
+          <p className="kbox-main" style={{ fontFamily: fontById(font).family, fontWeight: fontById(font).weight }}>{text}</p>
           {date ? <p className="kbox-sub">{date}</p> : null}
         </div>
         <div className="kbox-corks">

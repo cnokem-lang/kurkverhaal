@@ -5,7 +5,9 @@ import { useState } from 'react';
 // and shares it to WhatsApp, with a link that opens the same design.
 // On phones the share sheet sends the picture itself; on a computer the picture is
 // downloaded and WhatsApp opens with the link, so it can be added to the group chat.
-const FAMILY = { modern: '"Figtree Variable", sans-serif', klassiek: '"Bodoni Moda Variable", serif', speels: '"Trebuchet MS", sans-serif' };
+import { fontById } from '@/lib/fonts';
+
+const FAMILY = { modern: '"Figtree Variable", sans-serif' };
 
 function loadImage(src) {
   return new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
@@ -24,7 +26,7 @@ async function drawBox({ text, date, font, logo }) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d');
   ctx.drawImage(bg, 0, 0, W, H);
-  const fam = FAMILY[font] || FAMILY.modern; const weight = font === 'klassiek' ? 500 : 700;
+  const fam = fontById(font).family; const weight = fontById(font).weight;
   const size = Math.round(W * 0.068);
   try { await document.fonts.load(`${weight} ${size}px ${fam}`); await document.fonts.load(`500 ${Math.round(W * 0.02)}px ${FAMILY.modern}`); } catch (e) { /* use fallback */ }
   ctx.fillStyle = '#F2E8DA'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';

@@ -1233,3 +1233,12 @@ html.kv-intro-on .kv-stage, html.kv-intro-on.kv-intro-out .kv-stage { transform:
 .payicon--ideal { width: 66px; padding: 4px 6px; }
 .payicons--footer .payicon--ideal { width: 58px; }
 @media (max-width: 480px) { .securepay .payicon--ideal { width: 54px; } }
+
+/* font tiles in the designer */
+.fontgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+.fonttile { aspect-ratio: 1; display: grid; place-items: center; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  font-size: 24px; line-height: 1; color: var(--ink); cursor: pointer; transition: border-color .15s ease; overflow: hidden; }
+.fonttile:hover { border-color: var(--muted); }
+.fonttile.is-on { border: 2px solid var(--ink); }
+.fonttile:focus-visible { outline: 2px solid var(--cork); outline-offset: 2px; }
+@media (max-width: 480px) { .fontgrid { grid-template-columns: repeat(5, 1fr); gap: 6px; } .fonttile { font-size: 20px; } }

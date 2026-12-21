@@ -7,11 +7,7 @@ import Box3D from '@/components/Box3D';
 import ShareWhatsApp from '@/components/ShareWhatsApp';
 import { flyToCart } from '@/lib/fly-to-cart';
 
-const FONTS = [
-  { id: 'modern', label: 'Modern', css: 'var(--body)' },
-  { id: 'klassiek', label: 'Klassiek', css: 'var(--display)' },
-  { id: 'speels', label: 'Speels', css: '"Trebuchet MS", sans-serif' },
-];
+import { PRINT_FONTS as FONTS, fontById } from '@/lib/fonts';
 
 
 export default function Configurator({ product, initialSize, initialText = '', initialDate = '', giftWrapCents, tabs = [] }) {
@@ -87,7 +83,7 @@ export default function Configurator({ product, initialSize, initialText = '', i
               <img src="/photos/box-leeg.jpg" alt="" className="pdp-preview-bg" />
               <div className="pdp-print" style={{ fontFamily: fontCss }}>
                 {logo ? <img src={logo} alt="Jouw logo" /> : null}
-                <p className="pdp-print-main" style={{ fontWeight: font === 'klassiek' ? 500 : 700 }}>{text || preset.text || 'Jullie namen'}</p>
+                <p className="pdp-print-main" style={{ fontFamily: fontById(font).family, fontWeight: fontById(font).weight }}>{text || preset.text || 'Jullie namen'}</p>
                 <p className="pdp-print-sub">{date || preset.date || '14 · 06 · 2025'}</p>
               </div>
               <span className="pdp-live">Live voorbeeld, {variant?.name?.toLowerCase()} formaat</span>
@@ -136,10 +132,12 @@ export default function Configurator({ product, initialSize, initialText = '', i
               <input id="cfg-text" className="input" maxLength={60} value={text} onChange={edit(setText)} placeholder={preset.text || 'Sanne & Daan'} /></div>
             <div className="field"><label htmlFor="cfg-date">Datum of tweede regel</label>
               <input id="cfg-date" className="input" maxLength={30} value={date} onChange={edit(setDate)} placeholder={preset.date || '14 · 06 · 2025'} /></div>
-            <div className="field"><span style={{ fontSize: 14, color: 'var(--muted)' }}>Lettertype</span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <div className="field"><span id="cfg-font-label" style={{ fontSize: 14, color: 'var(--muted)' }}>Lettertype: <strong style={{ color: 'var(--ink)' }}>{fontById(font).label}</strong></span>
+              <div className="fontgrid" role="radiogroup" aria-labelledby="cfg-font-label">
                 {FONTS.map((f) => (
-                  <button key={f.id} type="button" className="pill" aria-pressed={font === f.id} onClick={() => { setFont(f.id); setSlide(0); }} style={{ fontFamily: f.css }}>{f.label}</button>
+                  <button key={f.id} type="button" role="radio" aria-checked={font === f.id} aria-label={f.label} title={f.label}
+                    className={`fonttile${font === f.id ? ' is-on' : ''}`} onClick={() => { setFont(f.id); setSlide((sl) => (slides[sl] === '3d' ? sl : 0)); }}
+                    style={{ fontFamily: f.family, fontWeight: f.weight }}>Abc</button>
                 ))}
               </div></div>
             <div className="field">
