@@ -29,7 +29,10 @@ function Pops() {
 
 function CartIcon({ color }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20.5 7H6" /><path d="M9.5 10.5h8.6M10.2 13.3h7.3M12 7v9M15.6 7v9" strokeWidth="1.4" />
+      <circle cx="9.6" cy="19.7" r="1.4" fill={color} stroke="none" /><circle cx="17.2" cy="19.7" r="1.4" fill={color} stroke="none" />
+    </svg>
   );
 }
 

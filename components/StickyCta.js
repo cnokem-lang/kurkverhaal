@@ -8,7 +8,7 @@ export default function StickyCta({ fromPrice }) {
   const [hidden, setHidden] = useState(true);
   useEffect(() => {
     const update = () => {
-      const hero = document.querySelector('.hero2');
+      const hero = document.querySelector('.hero3');
       const heroEnd = hero ? hero.getBoundingClientRect().bottom : 0;
       const nearBottom = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 500;
       setHidden(heroEnd > window.innerHeight * 0.3 || nearBottom);

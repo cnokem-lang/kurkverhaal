@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { addToCart, euro } from '@/lib/cart-client';
 import { SecureCheckout } from '@/components/PaymentIcons';
 import Box3D from '@/components/Box3D';
+import ShareWhatsApp from '@/components/ShareWhatsApp';
 import { flyToCart } from '@/lib/fly-to-cart';
 
 const FONTS = [
@@ -13,13 +14,13 @@ const FONTS = [
 ];
 
 
-export default function Configurator({ product, initialSize, giftWrapCents, tabs = [] }) {
+export default function Configurator({ product, initialSize, initialText = '', initialDate = '', giftWrapCents, tabs = [] }) {
   const router = useRouter();
   const preset = product.preset || {};
   const start = product.variants.find((v) => v.name.toLowerCase() === initialSize) || product.variants[0];
   const [variantId, setVariantId] = useState(start?.id);
-  const [text, setText] = useState('');
-  const [date, setDate] = useState('');
+  const [text, setText] = useState(initialText.slice(0, 60));
+  const [date, setDate] = useState(initialDate.slice(0, 30));
   const [font, setFont] = useState(FONTS.some((f) => f.id === preset.font) ? preset.font : 'modern');
   const [logo, setLogo] = useState('');
   const [giftWrap, setGiftWrap] = useState(false);
@@ -164,6 +165,9 @@ export default function Configurator({ product, initialSize, giftWrapCents, tabs
         <button type="button" className="btn btn-primary btn-block pdp-add" onClick={add} disabled={uploading}>
           In winkelmand · {euro(price)}
         </button>
+        {product.personalizable ? (
+          <ShareWhatsApp text={text || preset.text || ''} date={date || preset.date || ''} font={font} logo={logo} slug={product.slug} productName={product.name} />
+        ) : null}
         {error ? <p className="error" role="alert">{error}</p> : null}
 
         <ul className="pdp-trust">

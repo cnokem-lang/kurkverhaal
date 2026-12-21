@@ -43,7 +43,7 @@ export default async function ProductPage({ params, searchParams }) {
       <div className="wrap" style={{ paddingTop: 20 }}>
         <nav className="crumbs" aria-label="Kruimelpad"><Link href="/">Home</Link><span>/</span><Link href="/kurkenboxen">Kurkenboxen</Link><span>/</span><span aria-current="page">{product.name}</span></nav>
       </div>
-      <Configurator product={product} initialSize={typeof sp?.maat === 'string' ? sp.maat : ''} giftWrapCents={settings.gift_wrap_cents || 0} tabs={content.product_tabs || []} />
+      <Configurator product={product} initialSize={typeof sp?.maat === 'string' ? sp.maat : ''} initialText={typeof sp?.tekst === 'string' ? sp.tekst : ''} initialDate={typeof sp?.datum === 'string' ? sp.datum : ''} giftWrapCents={settings.gift_wrap_cents || 0} tabs={content.product_tabs || []} />
       {related.length ? (
         <section className="wrap section" style={{ paddingTop: 24 }}>
           <div className="sec-head"><h2 className="h2" style={{ fontSize: 'clamp(26px, 3vw, 34px)' }}>Misschien ook iets</h2><Link href="/kurkenboxen" className="sec-link">Bekijk alles</Link></div>
