@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import HeroDesigner from '@/components/HeroDesigner';
 import ProductSlider from '@/components/ProductSlider';
-import ScrollStory from '@/components/ScrollStory';
+import SizePicker from '@/components/SizePicker';
 import SocialLinks from '@/components/SocialLinks';
 import StickyCta from '@/components/StickyCta';
 import ProductCard from '@/components/ProductCard';
@@ -13,6 +13,12 @@ export default async function Home() {
   const [content, catalog, reviews] = await Promise.all([getContent(), getCatalog(), getApprovedReviews()]);
   const allPrices = catalog.flatMap((p) => p.variants.map((v) => v.price_cents));
   const fromPrice = allPrices.length ? euro(Math.min(...allPrices)) : '';
+  const base = catalog.find((p) => p.slug === 'kurkenbox') || catalog[0];
+  const CAP = { klein: ['Voor 60 tot 80 kurken', 14, true], groot: ['Voor ongeveer 300 kurken', 56, false] };
+  const sizes = (base?.variants || []).map((v) => {
+    const c = CAP[v.name.toLowerCase()] || ['', 20, true];
+    return { name: v.name, price: euro(v.price_cents), capacity: c[0], corks: c[1], big: c[2] };
+  });
   const occ = occasions(content.gifts, catalog).filter((o) => o.count).map((o) => ({ ...o, photo: OCC_PHOTOS[o.slug] || o.image }));
 
   return (
@@ -54,7 +60,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <ScrollStory />
+      <SizePicker sizes={sizes} />
 
       <section className="wrap section">
         <h2 className="h2">Van kurk naar herinnering</h2>

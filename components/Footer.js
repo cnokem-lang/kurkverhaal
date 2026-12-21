@@ -7,7 +7,7 @@ import FooterNewsletter from '@/components/FooterNewsletter';
 const GROUPS = [
   { title: 'Kurkenboxen', links: [
     ['Alle ontwerpen', '/kurkenboxen'], ['Ontwerp je eigen box', '/kurkenbox/kurkenbox'],
-    ['Formaten vergelijken', '/klantenservice#formaten'], ['Zakelijk bestellen', '/klantenservice#zakelijk'],
+    ['Formaten vergelijken', '/#formaten'], ['Zakelijk bestellen', '/klantenservice#zakelijk'],
   ] },
   { title: 'Cadeaus', links: [
     ['Bruiloft', '/kurkenboxen?gelegenheid=bruiloft'], ['Samenwonen', '/kurkenboxen?gelegenheid=samenwonen'],
