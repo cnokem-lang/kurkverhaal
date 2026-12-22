@@ -56,7 +56,7 @@ export default async function Content() {
         <F id="nl2" name="text" label="Tekst" rows={2} defaultValue={c.newsletter.text} />
       </Block>
       <Block k="social" title="Social media" hint="Alleen ingevulde accounts krijgen een knop op de site.">
-        <div className="row">{['instagram', 'pinterest', 'tiktok', 'facebook'].map((k) => <F key={k} id={`so-${k}`} name={k} label={k[0].toUpperCase() + k.slice(1)} defaultValue={c.social[k]} placeholder="https://…" />)}</div>
+        <div className="row">{['instagram', 'facebook', 'linkedin', 'pinterest', 'tiktok'].map((k) => <F key={k} id={`so-${k}`} name={k} label={k === 'linkedin' ? 'LinkedIn' : k[0].toUpperCase() + k.slice(1)} defaultValue={c.social[k]} placeholder="https://…" />)}</div>
       </Block>
       <Block k="footer" title="Footer">
         <F id="f1" name="tagline" label="Korte tekst" defaultValue={c.footer.tagline} />

@@ -22,7 +22,7 @@ const GROUPS = [
 export default function Footer({ content }) {
   const f = content.footer || {};
   const s = content.social || {};
-  const socials = ['instagram', 'pinterest', 'tiktok', 'facebook'].filter((k) => s[k]);
+  const socials = ['instagram', 'facebook', 'linkedin', 'pinterest', 'tiktok'].filter((k) => s[k]);
   return (
     <>
       <section className="fband" aria-label="Uit onze werkplaats">
@@ -64,7 +64,7 @@ export default function Footer({ content }) {
             <Link href="/privacy">Privacy</Link>
             <Link href="/voorwaarden">Voorwaarden</Link>
             <Link href="/cookies">Cookies</Link>
-            {socials.map((k) => <a key={k} href={s[k]} target="_blank" rel="noopener noreferrer">{k[0].toUpperCase() + k.slice(1)}</a>)}
+            {socials.map((k) => <a key={k} href={s[k]} target="_blank" rel="noopener noreferrer">{k === 'linkedin' ? 'LinkedIn' : k[0].toUpperCase() + k.slice(1)}</a>)}
           </div>
           {f.partner ? <p className="footer2-partner">{f.partner}</p> : null}
           <PaymentIcons className="payicons--footer" />

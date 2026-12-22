@@ -164,7 +164,7 @@ export async function saveContentForm(formData) {
     case 'story': value = { title: str(formData, 'title', 120), teaser: str(formData, 'teaser', 400), image: url(str(formData, 'image', 500)),
       body: String(formData.get('body') || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).slice(0, 12) }; break;
     case 'newsletter': value = { title: str(formData, 'title', 80), text: str(formData, 'text', 300) }; break;
-    case 'social': value = Object.fromEntries(['instagram', 'pinterest', 'tiktok', 'facebook'].map((k) => [k, url(str(formData, k, 300))])); break;
+    case 'social': value = Object.fromEntries(['instagram', 'facebook', 'linkedin', 'pinterest', 'tiktok'].map((k) => [k, url(str(formData, k, 300))])); break;
     case 'footer': value = { tagline: str(formData, 'tagline', 200), legal: str(formData, 'legal', 200), partner: str(formData, 'partner', 120) }; break;
     default: throw new Error('Onbekend onderdeel');
   }
