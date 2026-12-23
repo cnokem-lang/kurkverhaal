@@ -51,7 +51,7 @@ export default async function Content() {
       </Block>
       <Block k="gifts" title="Cadeau-gelegenheden"><F id="gifts" name="items" label="Eén per regel" rows={5} defaultValue={c.gifts.join('\n')} /></Block>
       <Block k="faq" title="Veelgestelde vragen" hint="Eén vraag per regel: Vraag | Antwoord"><F id="faq" name="items" label="Vragen" rows={8} defaultValue={c.faq.map((q) => `${q.q} | ${q.a}`).join('\n')} /></Block>
-      <Block k="newsletter" title="Nieuwsbrief en welkomstcadeau">
+      <Block k="newsletter" title="Nieuwsbrief">
         <F id="nl1" name="title" label="Kop" defaultValue={c.newsletter.title} />
         <F id="nl2" name="text" label="Tekst" rows={2} defaultValue={c.newsletter.text} />
       </Block>

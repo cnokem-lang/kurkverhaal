@@ -126,7 +126,7 @@ export async function saveShipping(formData) {
   await setSetting('second_box', { enabled: bool(formData, 'sb_enabled'), percent: int(formData, 'sb_percent') || 10, hours: int(formData, 'sb_hours') || 48 });
   await setSetting('anniversary', { enabled: bool(formData, 'ann_enabled'), days_before: int(formData, 'ann_days') || 7 });
   await setSetting('popups', {
-    welcome: { enabled: bool(formData, 'pw_enabled'), scroll: Math.min(90, Math.max(10, int(formData, 'pw_scroll') || 50)), title: str(formData, 'pw_title', 90), text: str(formData, 'pw_text', 240) },
+    welcome: { enabled: false },
     quiz: { enabled: bool(formData, 'pq_enabled'), title: str(formData, 'pq_title', 60) },
     helper: { enabled: bool(formData, 'ph_enabled'), seconds: Math.min(120, Math.max(5, int(formData, 'ph_seconds') || 25)) },
   });

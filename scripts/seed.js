@@ -50,11 +50,6 @@ async function main() {
     await db.query(`INSERT INTO settings (key, value) VALUES ($1, $2) ON CONFLICT (key) DO NOTHING`, [key, JSON.stringify(value)]);
   }
 
-  // Welcome code for the "Trek de kurk eruit" reveal. Inactive until the gift is decided in the admin.
-  await db.query(
-    `INSERT INTO discount_codes (code, kind, value, purpose, per_email_once, active)
-     VALUES ('WELKOM', 'percent', 10, 'welcome', TRUE, FALSE) ON CONFLICT (code) DO NOTHING`
-  );
 
   await db.end();
   console.log(`Seed done. Log in at /admin with ${email}.`);

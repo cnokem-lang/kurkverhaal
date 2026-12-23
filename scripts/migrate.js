@@ -18,6 +18,7 @@ async function main() {
 async function fillKnownDetails(client) {
   const EMAIL = 'info@kurkverhaal.nl';
   const SOCIAL = {
+    instagram: 'https://www.instagram.com/kurkverhaal/',
     facebook: 'https://www.facebook.com/profile.php?id=61597774686804',
     linkedin: 'https://www.linkedin.com/company/kurkverhaal/',
   };
@@ -31,7 +32,21 @@ async function fillKnownDetails(client) {
     if (changed) await put('content', 'social', social);
   }
   const company = await get('settings', 'company');
-  if (company && (!company.email || company.email === '[e-mailadres]')) { company.email = EMAIL; await put('settings', 'company', company); }
+  if (company) {
+    const fill = { email: EMAIL, address: 'Landweerstraat-Zuid 147, 5349 AK Oss', kvk: '71584811', vat: 'NL858772693B01' };
+    const blank = (v) => !v || /^\[.*\]$/.test(v);
+    let changed = false;
+    for (const [k, v] of Object.entries(fill)) if (blank(company[k])) { company[k] = v; changed = true; }
+    if (changed) await put('settings', 'company', company);
+  }
+  // No welcome pop-up or welcome code (decided Dec 23, 2026).
+  const popups = await get('settings', 'popups');
+  if (popups?.welcome?.enabled) { popups.welcome.enabled = false; await put('settings', 'popups', popups); }
+  await client.query(`DELETE FROM discount_codes WHERE code = 'WELKOM' AND used_count = 0 AND NOT EXISTS (SELECT 1 FROM orders WHERE discount_code = 'WELKOM')`);
+  const nl = await get('content', 'newsletter');
+  if (nl?.text?.includes('[welkomstcadeau]')) { nl.text = 'Schrijf je in voor nieuwe ontwerpen, tips en cadeau-ideeën.'; await put('content', 'newsletter', nl); }
+  const footer = await get('content', 'footer');
+  if (footer && (!footer.legal || footer.legal.includes('[nummer]'))) { footer.legal = 'Kurkverhaal · Landweerstraat-Zuid 147, 5349 AK Oss · KvK 71584811 · btw NL858772693B01'; await put('content', 'footer', footer); }
   const faq = await get('content', 'faq');
   if (faq && JSON.stringify(faq).includes('[e-mailadres]')) await put('content', 'faq', JSON.parse(JSON.stringify(faq).split('[e-mailadres]').join(EMAIL)));
 }

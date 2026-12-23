@@ -20,7 +20,7 @@ export default async function Discounts({ searchParams }) {
     <>
       <h1>Kortingscodes</h1>
       {dup ? <p className="error" role="alert">De code {dup} bestaat al. Kies een andere code of pas de bestaande aan.</p> : null}
-      <p className="notice">De welkomstcode wordt gemaild aan iedereen die zich inschrijft via “Trek de kurk eruit”. Iedereen krijgt hetzelfde cadeau. Codes voor een tweede box worden automatisch gemaakt na elke betaalde bestelling: {auto[0].made} gemaakt, {auto[0].used} gebruikt.</p>
+      <p className="notice">Codes voor een tweede box worden automatisch gemaakt na elke betaalde bestelling: {auto[0].made} gemaakt, {auto[0].used} gebruikt.</p>
       {[...codes, blank].map((d) => (
         <form key={d.id || 'new'} action={saveDiscount} className="panel row">
           <input type="hidden" name="id" value={d.id} />
@@ -32,7 +32,7 @@ export default async function Discounts({ searchParams }) {
           <div className="field" style={{ flex: '0 0 110px' }}><label htmlFor={`u-${d.id}`}>Max. gebruik</label><input id={`u-${d.id}`} name="usage_limit" type="number" className="input" defaultValue={d.usage_limit ?? ''} /></div>
           <div className="field" style={{ flex: '0 0 170px' }}><label htmlFor={`e-${d.id}`}>Verloopt op</label><input id={`e-${d.id}`} name="expires_at" type="date" className="input" defaultValue={d.expires_at ? new Date(d.expires_at).toISOString().slice(0, 10) : ''} /></div>
           <div className="field" style={{ flex: '0 0 200px' }}><label htmlFor={`p-${d.id}`}>Doel</label>
-            <select id={`p-${d.id}`} name="purpose" className="input" defaultValue={d.purpose}><option value="manual">{PURPOSE.manual}</option><option value="welcome">{PURPOSE.welcome}</option></select></div>
+            <select id={`p-${d.id}`} name="purpose" className="input" defaultValue={d.purpose}><option value="manual">{PURPOSE.manual}</option></select></div>
           <label className="check" style={{ marginBottom: 12 }}><input type="checkbox" name="per_email_once" defaultChecked={d.per_email_once} />1× per klant</label>
           <label className="check" style={{ marginBottom: 12 }}><input type="checkbox" name="active" defaultChecked={d.active} />Actief</label>
           <button className="btn btn-ghost btn-sm">{d.id ? 'Opslaan' : 'Toevoegen'}</button>

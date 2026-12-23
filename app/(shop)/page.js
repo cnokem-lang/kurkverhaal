@@ -2,7 +2,7 @@ import Link from 'next/link';
 import HeroDesigner from '@/components/HeroDesigner';
 import ProductSlider from '@/components/ProductSlider';
 import SizePicker from '@/components/SizePicker';
-import SocialLinks from '@/components/SocialLinks';
+import ShareSection from '@/components/ShareSection';
 import StickyCta from '@/components/StickyCta';
 import ProductCard from '@/components/ProductCard';
 import { getContent, getCatalog, getApprovedReviews, euro, occasions } from '@/lib/site';
@@ -107,17 +107,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {Object.values(content.social || {}).some(Boolean) ? (
-      <section className="share">
-        <div className="wrap share-in">
-          <div>
-            <h2 className="h2">Deel jouw kurkverhaal</h2>
-            <p>Hang je box op, maak een foto en tag ons met #kurkverhaal. Elke maand kiezen we een foto voor onze pagina.</p>
-          </div>
-          <SocialLinks social={content.social} />
-        </div>
-      </section>
-      ) : null}
+      {Object.values(content.social || {}).some(Boolean) ? <ShareSection social={content.social} /> : null}
 
       <StickyCta fromPrice={fromPrice} />
     </>

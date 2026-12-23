@@ -29,7 +29,7 @@ function Close({ onClick }) {
 
 export default function Popups({ config = {}, occasions = [] }) {
   const path = usePathname() || '/';
-  const [open, setOpen] = useState(null); // 'welcome' | 'quiz' | 'helper' | null
+  const [open, setOpen] = useState(null); // 'quiz' | 'helper' | null
   const [email, setEmail] = useState('');
   const [state, setState] = useState({ status: 'idle' });
   const firstField = useRef(null);
@@ -37,24 +37,6 @@ export default function Popups({ config = {}, occasions = [] }) {
   const blocked = NO_POPUPS.some((p) => path.startsWith(p));
   const isProduct = path.startsWith('/kurkenbox/');
   const isCollection = path === '/kurkenboxen';
-
-  // Welcome code after scrolling far enough (not on product pages, where the design comes first)
-  useEffect(() => {
-    const w = config.welcome;
-    if (blocked || isProduct || isCollection || !w?.enabled) return undefined;
-    if (store.get('kv_pop_used', true) || store.get('kv_subscribed') || !restedFor('kv_pop_welcome')) return undefined;
-    const at = (w.scroll || 50) / 100;
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max >= at && !document.documentElement.classList.contains('kv-intro-on')) {
-        window.removeEventListener('scroll', onScroll);
-        store.set('kv_pop_used', '1', true);
-        setOpen('welcome');
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [path, blocked, isProduct, isCollection, config.welcome]);
 
   // "Who is it for?" on the collection page, after a short look around
   useEffect(() => {
@@ -142,32 +124,5 @@ export default function Popups({ config = {}, occasions = [] }) {
     );
   }
 
-  return (
-    <div className="pop pop-welcome" role="dialog" aria-labelledby="pop-wel-title">
-      <Close onClick={dismiss} />
-      {state.status === 'done' ? (
-        <>
-          <h2 id="pop-wel-title" className="pop-title">Proost, je bent ingeschreven</h2>
-          {state.code ? (
-            <p>Je code is <strong className="pop-code">{state.code}</strong>. Vul hem in bij afrekenen. We hebben hem ook naar je gemaild.</p>
-          ) : (
-            <p>Bedankt! Je hoort als eerste van nieuwe ontwerpen en cadeau-ideeën.</p>
-          )}
-          <Link href="/kurkenboxen" className="btn btn-primary btn-sm" onClick={() => setOpen(null)}><span>Bekijk de ontwerpen</span></Link>
-        </>
-      ) : (
-        <>
-          <h2 id="pop-wel-title" className="pop-title">{config.welcome?.title}</h2>
-          <p>{config.welcome?.text}</p>
-          <form onSubmit={subscribe} className="pop-form">
-            <label htmlFor="pop-email" className="sr-only">Je e-mailadres</label>
-            <input ref={firstField} id="pop-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Je e-mailadres" className="input" autoComplete="email" />
-            <button className="btn btn-primary" disabled={state.status === 'busy'}><span>{state.status === 'busy' ? 'Even geduld…' : 'Stuur mijn code'}</span></button>
-          </form>
-          {state.error ? <p className="error" role="alert">{state.error}</p> : null}
-          <p className="pop-small">Geen spam, uitschrijven kan altijd.</p>
-        </>
-      )}
-    </div>
-  );
+  return null;
 }

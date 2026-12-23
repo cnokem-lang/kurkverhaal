@@ -1,4 +1,4 @@
-const ICONS = {
+export const ICONS = {
   instagram: (
     <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></>
   ),
@@ -7,7 +7,7 @@ const ICONS = {
   linkedin: <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></>,
   facebook: <path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z" />,
 };
-const NAMES = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', pinterest: 'Pinterest', tiktok: 'TikTok' };
+export const NAMES = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', pinterest: 'Pinterest', tiktok: 'TikTok' };
 
 // Shows a button for each social account that has a URL in the admin content.
 export default function SocialLinks({ social = {}, variant = 'dark' }) {
